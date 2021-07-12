@@ -30,7 +30,7 @@ url_API = 'https://ftx.com/api'
 
 # -------------------- Own functions -----------------------------------
 
-def query_prices(col_name, future_instrument):
+def query_prices(col_name):
   global ftx_api_key
   global ftx_api_secret
     
@@ -44,17 +44,14 @@ def query_prices(col_name, future_instrument):
   # Retrieve prices
   for i in range(len(col_name)):
     asset = col_name[i]#['name']
-    if future_instrument == 'USD':
-      coin = asset + '/USD'
-    else:
-      coin = asset + '-' + future_instrument
-    print('Coin name: ', coin)
+    coin = asset + '/USD'
+    #print('Coin name: ', coin)
     try:
       price = client.get_market(coin)
       # Extracting specific keys from dictionary
       price_temp = dict((k, price[k]) for k in ['last'] if k in price)
       price_temp[asset] = price_temp.pop('last') # Change key to asset name
-      print('Price update :', price_temp[asset])
+      #print('Price update :', price_temp[asset])
       dict_price_latest.update(price_temp) # Add to pricing dict
     except:
       pass
@@ -73,6 +70,38 @@ def read_price_table(coin):
     y_graph = [x[coin] for x in db_perp]
     
   return y_graph
+
+
+@anvil.server.callable
+@anvil.server.background_task
+def update_price_perp_table():
+    global ftx_api_key
+    global ftx_api_secret
+ 
+    client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
+    
+    # Automatic list creation based on data table
+    #future_instruments = [r['name'] for r in app_tables.instruments.search()]
+    #future_instruments.remove('USD') # Remove USD item, to keep only futures
+    #future_instruments.remove('1231') # Remove item, as no valid contracts yet
+    #future_instruments = ['USD']
+    #print(future_instruments)
+    
+    price_old = app_tables.price_spot.search() 
+    price_columns = app_tables.price_spot.list_columns()
+    #print(price_columns[0]['name'])
+    
+    col_name = []
+    for i in range(len(price_columns)):
+      col_name_add = price_columns[i]['name']
+      col_name.append(col_name_add)
+    col_name.remove('time') # Remove time column, as it will be added with new request
+    #print('Column names: ', col_name)
+    # Query new prices and store in relevant data table
+    dict_price_latest = query_prices(col_name)
+    app_tables.price_spot.add_row(**dict_price_latest) # Add row to pricing data table   
+    #print(dict_price_latest)
+    return
 
 
 # ---------------------------------------------------------------------------------
@@ -127,41 +156,45 @@ def update_lending_table():
     
     # extract column names and store as list
     lending_columns = app_tables.lending.list_columns()
-    print(lending_columns[0]['name'])
+    #print(lending_columns[0]['name'])
     col_name = []
     for i in range(len(lending_columns)):
       #print(lending_columns[i]['name'])
       col_name_add = lending_columns[i]['name']
       col_name.append(col_name_add)
     #dict_funding_old = [{'time': r['time'], 'BTC': r['BTC'], 'ETH': r['ETH'], 'LINK': r['LINK']} for r in funding_old]
-    print(col_name)
+    #print(col_name)
     
     #df_funding_old = pd.DataFrame.from_dict(dict_funding_old)
     #print(df_funding_old)
     
     # Retrieve lending rates
-    df_lend = pd.DataFrame(client.get_funding_rates())
+    df_lend = pd.DataFrame(client.get_lending_rates())
+    #df_lend = pd.DataFrame(client.get_funding_rates())
+    df_lend['annual_rate'] = df_lend['rate'] * 365 * 100 *24
     #print(df_lend)
     filt = (df_lend['time'] == df_lend['time'].max()) # Pick latest entries
     df_lend_temp = df_lend.loc[filt]
-    df_lend_temp['future'] = df_lend_temp['future'].replace({'-PERP': ''}, regex=True) # delete PERP add-on  
-    #print('New lending rates:')
-    #print(df_lend_temp)
-    df_lend_temp = df_lend_temp[df_lend_temp['future'].isin(col_name)] # filter coins which are in data table
-    #print('New lending rates - filtered:')
-    #print(df_lend_temp)
+    #df_lend_temp['future'] = df_lend_temp['future'].replace({'-PERP': ''}, regex=True) # delete PERP add-on  
+    print('New lending rates: ', df_lend_temp)
+    df_lend_temp = df_lend_temp[df_lend_temp['coin'].isin(col_name)] # filter coins which are in data table
+    print('New lending rates - filtered:')
+    print(df_lend_temp)
     df_lend_latest = df_lend_temp.transpose()
-    #print('New lending rates - transposed:')
-    #print(df_lend_latest)   
+    print('New lending rates - transposed: ')
+    print(df_lend_latest)  
     lend_new_header = df_lend_latest.iloc[0] #grab the first row for the header
+    print('New header: ', lend_new_header)
     df_lend_latest = df_lend_latest[1:] #take the data less the header row
+    print('data: ', df_lend_latest)
     df_lend_latest.columns = lend_new_header #set the header row as the df header
     df_lend_latest['time']=df_lend_latest.iloc[1][1]
-    df_lend_latest = df_lend_latest.iloc[0] #take the data less the header row    dict_lend_latest=df_lend_latest.to_dict() # converting to dict
-    dict_lend_latest = df_lend_latest.to_dict()
-    print('Latest lending rates - row:')
+    df_lend_latest = df_lend_latest.iloc[0] #take the data less the header row   
+    print(df_lend_latest)
+    dict_lend_latest = df_lend_latest.to_dict() # converting to dict
+    print('Latest lending rates - row: ')
     print(dict_lend_latest)  
-    app_tables.lending.add_row(**dict_lend_latest) # Add row to lending data table    
+    #app_tables.lending.add_row(**dict_lend_latest) # Add row to lending data table    
     return
 
 # ---------------------------------------------------------------------------------------------------
@@ -205,32 +238,6 @@ def update_price_chart(selected_values):
   return data
   
 
-@anvil.server.callable
-@anvil.server.background_task
-def update_price_perp_table():
-    global ftx_api_key
-    global ftx_api_secret
- 
-    client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
-    
-    # Automatic list creation based on data table
-    #future_instruments = [r['name'] for r in app_tables.instruments.search()]
-    #future_instruments.remove('USD') # Remove USD item, to keep only futures
-    #future_instruments.remove('1231') # Remove item, as no valid contracts yet
-    price_old = app_tables.price_spot.search() 
-    price_columns = app_tables.price_spot.list_columns()
-
-    #print(price_columns[0]['name'])
-    col_name = []
-    for i in range(len(price_columns)):
-      col_name_add = price_columns[i]['name']
-      col_name.append(col_name_add)
-    col_name.remove('time') # Remove time column, as it will be added with new request
-    #print('Column names:')
-    #print(col_name)
-    app_tables.price_spot.add_row(**dict_price_latest) # Add row to pricing data table 
-    print(dict_price_latest)
-    return
 
 # ---------------------------------------------------------------------------------------------
 # Automatically load data table by csv file
