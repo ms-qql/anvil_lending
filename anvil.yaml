@@ -11,17 +11,14 @@ scheduled_tasks:
     every: hour
     at: {minute: 4}
   job_id: VLQSYSYF
-- task_name: update_price_future_table
-  time_spec:
-    n: 1
-    every: hour
-    at: {minute: 5}
-  job_id: FDSRAIZC
 dependencies: []
 services:
 - source: /runtime/services/tables.yml
   client_config: {}
   server_config: {auto_create_missing_columns: true}
+- source: /runtime/services/anvil/secrets.yml
+  client_config: {}
+  server_config: {}
 package_name: Trading_Dashboard
 allow_embedding: false
 name: Lending
@@ -381,4 +378,11 @@ db_schema:
       admin_ui: {order: 0, width: 200}
   access: {python_name: overview_table, app_id: ZFJLQ42LSPRGDMMA, server: full, client: none,
     table_mapping_name: null, table_mapping_id: null, table_id: 141115}
+secrets:
+  ftx_api_key:
+    value: {? '' : cINLxo9FlaDiiNBjEzHZzU+GuZIcgXU8KRfumDYlN4FlQMKbhDsm1JLriOzxQUnQJi4qzxvvZsP0il7y8xnLOPmfHHhlDZtea1uN1cbenkOLu74+mDgCX3GSkEATH7Ez8tttxbxx5J5yxOJT8fb5j+9oLsLasvZ7US56nN0W59vDtAf8PYqw}
+    type: secret
+  ftx_api_secret:
+    value: {? '' : qkLiIx+IcnPz1aBC1YrmG/e7rygIHFB2a3HWWW4LaSmVt6e1MXgXExOw0XsMIygeb/mVMyNJxPTO2w6aiJ5qgMbXvWq1EWBYp0t0OocMyqsTfn/dKqiL6FOFYWWlmF4kEacxS/lQT8dQBVBK4n7AWsC5JMlvpwo4ZBBzLmLWtoPF3/kkx12S}
+    type: secret
 renamed: true

@@ -35,7 +35,7 @@ components:
       - type: Plot
         properties: {spacing_above: small, spacing_below: small, height: 286, visible: true,
           tooltip: '', interactive: true}
-        name: funding_plot
+        name: lending_plot
         layout_properties: {grid_position: 'QUNUSQ,RKDCFD', full_width_row: true}
   - type: ColumnPanel
     properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,

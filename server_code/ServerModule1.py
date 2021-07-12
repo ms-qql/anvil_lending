@@ -1,3 +1,4 @@
+import anvil.secrets
 # Version Control
 # v0.1: initial version 
 # ---------------------------------------------------------
@@ -22,10 +23,14 @@ import time
 import plotly.graph_objects as go
 from . import _exchange_import
 from . import _ftx
+import anvil.secrets
+
 
 # Initial setup --> to be updated
-ftx_api_key = "fvnZ3Rv-hzvTPSZzy1kF34GYuJfvubXHdcZc8whA"
-ftx_api_secret = "76llpF5rCdEaD2D3gJMcbM6R5qfyO8Ccc2XaPb8A"
+ftx_api_key = anvil.secrets.get_secret("ftx_api_key")
+ftx_api_secret = anvil.secrets.get_secret("ftx_api_secret")
+#ftx_api_key = "fvnZ3Rv-hzvTPSZzy1kF34GYuJfvubXHdcZc8whA"
+#ftx_api_secret = "76llpF5rCdEaD2D3gJMcbM6R5qfyO8Ccc2XaPb8A"
 url_API = 'https://ftx.com/api'
 
 # -------------------- Own functions -----------------------------------
@@ -67,7 +72,7 @@ def read_price_table(coin):
   try:
     y_graph = [x[coin] for x in db_spot]
   except:
-    y_graph = [x[coin] for x in db_perp]
+    y_graph = []
     
   return y_graph
 
@@ -80,16 +85,8 @@ def update_price_perp_table():
  
     client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
     
-    # Automatic list creation based on data table
-    #future_instruments = [r['name'] for r in app_tables.instruments.search()]
-    #future_instruments.remove('USD') # Remove USD item, to keep only futures
-    #future_instruments.remove('1231') # Remove item, as no valid contracts yet
-    #future_instruments = ['USD']
-    #print(future_instruments)
-    
     price_old = app_tables.price_spot.search() 
     price_columns = app_tables.price_spot.list_columns()
-    #print(price_columns[0]['name'])
     
     col_name = []
     for i in range(len(price_columns)):
@@ -116,10 +113,9 @@ def update_lending_chart(selected_values):
   # Get the data from our server function, and store it as 'db_lending'
   db_lending = read_lending_table()
 
-  asset = selected_values[0] # list of assets
-  coin1 = asset[0]
-  coin2 = asset[1]
-  coin3 = asset[2]
+  coin1 = selected_values[0] # list of assets
+  coin2 = selected_values[1] # list of assets
+  coin3 = selected_values[2] # list of assets
     
   data = []
   trace = go.Scatter(
@@ -205,35 +201,37 @@ def update_price_chart(selected_values):
   # Get the data from our server function, and store it as 'db_lending'
   db_lending = app_tables.lending.search(tables.order_by("time", ascending=True))
 
-  asset = selected_values[0] # list of assets
+  coin1 = selected_values[0] # list of assets
+  coin2 = selected_values[1] # list of assets
+  coin3 = selected_values[2] # list of assets
   
-  coin = asset + '/USD'
-  print('Selected Coin: ', coin)
+  #coin = asset + '/USD'
+  print('Selected Coin: ', coin1)
   
   data = []
   x_axis = [x['time'] for x in db_lending]
   # y_graphx = read correct data table based on instrument selection 
-  y_graph1 = read_price_table(coin)
-  y_graph2 = read_price_table(coin)
-  y_graph3 = read_price_table(coin)
+  y_graph1 = read_price_table(coin1)
+  y_graph2 = read_price_table(coin2)
+  y_graph3 = read_price_table(coin3)
   
   trace = go.Scatter(
     x = x_axis,
     y = y_graph1,
     mode = 'lines',
-    name = coin)
+    name = coin1)
   data.append(trace)
   trace = go.Scatter(
     x = x_axis,
     y = y_graph2,
     mode = 'lines',
-    name = coin)
+    name = coin2)
   data.append(trace)
   trace = go.Scatter(
     x = x_axis,
     y = y_graph3,
     mode = 'lines',
-    name = coin)
+    name = coin3)
   data.append(trace)
   return data
   
@@ -264,8 +262,6 @@ def store_data(file):
 def read_overview_table():
   return app_tables.overview_table.search(tables.order_by("annual_rate", ascending=False))
 
-  #sorted_by_name = app_tables.people.search(tables.order_by("name", ascending=False))
-  #self.repeating_panel_1.items = sorted_by_name
       
 @anvil.server.callable
 def update_overview_table():
@@ -276,14 +272,7 @@ def update_overview_table():
   for row in db_overview_table:
     row.delete()
   overview_columns = app_tables.lending.list_columns()
-  #lending_columns.remove('time') # Remove time item, to keep only assets
-  #lending_latest = db_lending[:10]
-  #funding_latest_time = [x['time'] for x in lending_latest]
-  #print(funding_latest_time)
-
-  
-  # extract column names and store as list
-  #print(lending_columns[0]['name'])   
+ 
   col_name = []
   for i in range(len(overview_columns)):
     asset = overview_columns[i]['name']

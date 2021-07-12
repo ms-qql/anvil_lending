@@ -12,9 +12,7 @@ asset_list = [(asset['name']) for asset in app_tables.assets.search()]
 selected_values = []
 
 # chart titles
-charttitle_spread = 'Spread ((Instr.1 - Instr.2) / Instr.1 * 100)'
-charttitle_imbalance = 'Imbalance (0 - spread) / (24 * funding)'
-charttitle_funding = 'Funding (%) - [Longs pay Shorts if pos.]'
+charttitle_lending = 'Lending Rate (%) - [annual]'
 
 class Homepage(HomepageTemplate):
   def __init__(self, **properties):
@@ -71,10 +69,10 @@ class Homepage(HomepageTemplate):
     plot_data = anvil.server.call('update_price_chart',selected_values)
     self.price_plot.data = plot_data #get data from server
     self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
-    # Update Funding Graph
-    #plot_data = anvil.server.call('update_funding_chart',selected_values)
-    #self.funding_plot.data = plot_data #get data from server
-    #self.funding_plot.layout = {'title': charttitle_funding,'xaxis': {'title': 'date'}} # specify layout
+    # Update Lending Graph
+    plot_data = anvil.server.call('update_lending_chart',selected_values)
+    self.lending_plot.data = plot_data #get data from server
+    self.lending_plot.layout = {'title': charttitle_lending,'xaxis': {'title': 'date'}} # specify layout
 
   def asset2_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
