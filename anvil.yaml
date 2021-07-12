@@ -21,7 +21,7 @@ dependencies: []
 services:
 - source: /runtime/services/tables.yml
   client_config: {}
-  server_config: {}
+  server_config: {auto_create_missing_columns: true}
 package_name: Trading_Dashboard
 allow_embedding: false
 name: Lending
@@ -121,10 +121,18 @@ db_schema:
       name: BAL
       type: number
       admin_ui: {order: 20, width: 200}
+    5k4I3cK_81Y=:
+      name: KNC
+      type: number
+      admin_ui: {order: 37, width: 200}
     sLgKnroHJEk=:
       name: LINK
       type: number
       admin_ui: {order: 6, width: 200}
+    su7RL2JM2jw=:
+      name: USD
+      type: number
+      admin_ui: {order: 38, width: 200}
     0RyHcuoQK5c=:
       name: ALGO
       type: number
@@ -241,6 +249,14 @@ db_schema:
       name: BTC
       type: number
       admin_ui: {order: 6, width: 200}
+    P16PFj5WduE=:
+      name: USD
+      type: number
+      admin_ui: {order: 38, width: 200}
+    iscNVRVNrxs=:
+      name: KNC
+      type: number
+      admin_ui: {order: 37, width: 200}
     jJ9AOBgOhcU=:
       name: BNB
       type: number
@@ -347,4 +363,22 @@ db_schema:
       admin_ui: {order: 4, width: 200}
   access: {python_name: price_spot, app_id: ZFJLQ42LSPRGDMMA, server: full, client: none,
     table_mapping_name: null, table_mapping_id: null, table_id: 141037}
+- name: overview_table
+  id: 141115
+  python_name: overview_table
+  columns:
+    YzDRTch8rSE=:
+      name: price_spot
+      type: number
+      admin_ui: {order: 2, width: 200}
+    jlQoTAoO1ig=:
+      name: annual_rate
+      type: number
+      admin_ui: {order: 1, width: 200}
+    rPNePxoJTyw=:
+      name: name
+      type: string
+      admin_ui: {order: 0, width: 200}
+  access: {python_name: overview_table, app_id: ZFJLQ42LSPRGDMMA, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 141115}
 renamed: true

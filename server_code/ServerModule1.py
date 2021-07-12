@@ -188,13 +188,13 @@ def update_lending_table():
     df_lend_latest = df_lend_latest[1:] #take the data less the header row
     print('data: ', df_lend_latest)
     df_lend_latest.columns = lend_new_header #set the header row as the df header
-    df_lend_latest['time']=df_lend_latest.iloc[1][1]
-    df_lend_latest = df_lend_latest.iloc[0] #take the data less the header row   
+    df_lend_latest['time']=df_lend_latest.iloc[0][0]
+    df_lend_latest = df_lend_latest.iloc[3] #take the annual rate data less the header row   
     print(df_lend_latest)
     dict_lend_latest = df_lend_latest.to_dict() # converting to dict
     print('Latest lending rates - row: ')
     print(dict_lend_latest)  
-    #app_tables.lending.add_row(**dict_lend_latest) # Add row to lending data table    
+    app_tables.lending.add_row(**dict_lend_latest) # Add row to lending data table    
     return
 
 # ---------------------------------------------------------------------------------------------------
@@ -262,7 +262,7 @@ def store_data(file):
 
 @anvil.server.callable
 def read_overview_table():
-  return app_tables.lending_table.search(tables.order_by("funding_24h", ascending=False))
+  return app_tables.overview_table.search(tables.order_by("annual_rate", ascending=False))
 
   #sorted_by_name = app_tables.people.search(tables.order_by("name", ascending=False))
   #self.repeating_panel_1.items = sorted_by_name
@@ -271,11 +271,11 @@ def read_overview_table():
 def update_overview_table():
   db_spot = app_tables.price_spot.search()
   db_lending = app_tables.lending.search()
-  db_lending_table = app_tables.lending_table.search()
+  db_overview_table = app_tables.overview_table.search()
   # delete all existing entries in lending table
-  for row in db_lending_table:
+  for row in db_overview_table:
     row.delete()
-  lending_columns = app_tables.lending.list_columns()
+  overview_columns = app_tables.lending.list_columns()
   #lending_columns.remove('time') # Remove time item, to keep only assets
   #lending_latest = db_lending[:10]
   #funding_latest_time = [x['time'] for x in lending_latest]
@@ -285,24 +285,21 @@ def update_overview_table():
   # extract column names and store as list
   #print(lending_columns[0]['name'])   
   col_name = []
-  for i in range(len(lending_columns)):
-    asset = lending_columns[i]['name']
+  for i in range(len(overview_columns)):
+    asset = overview_columns[i]['name']
     if asset != 'time': # Exclude row 'time'
       col_name.append(asset)
       # extract fundings for last 24h
-      lending_latest = db_lending[:24]
-      lending_latest_coin = [x[asset] for x in lending_latest] * 100
-      try:
-        funding_24h = sum(lending_latest_coin)# Sum of last 24 fundings   / len(lending_latest_coin)
-      except:
-        funding_24h = 0.0
+      lending_latest = db_lending[:1]
+      lending_latest_coin = [x[asset] for x in lending_latest]
+      annual_rate = lending_latest_coin[0]
         
-      # extract latest spread
+      # extract latest spot price
       spot_latest = db_spot[:1]
       spot_latest_coin = [x[asset] for x in spot_latest]
-      app_tables.lending_table.add_row(name=asset,funding_24h=funding_24h,spread_perp_fut=spread_perp,imbal_perp_fut=imbalance_perp,
-                                      spread_usd_perp=spread_spot,imbal_usd_perp=imbalance_spot)
-      print(funding_24h, spread_perp,spread_spot)
+      price_spot = spot_latest_coin[0]
+      app_tables.overview_table.add_row(name=asset,annual_rate=annual_rate,price_spot=price_spot)
+      print(annual_rate, price_spot)
   print(col_name)  
   return
 

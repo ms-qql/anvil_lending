@@ -290,12 +290,9 @@ components:
       properties:
         role: null
         columns:
-        - {id: MJRKDX, title: Asset, data_key: name}
-        - {id: KHPPRI, title: Funding 24h, data_key: funding_24h}
-        - {id: NYWKRH, title: Spread Perp_fut, data_key: spread_perp_fut}
-        - {id: KGYJMY, title: Imbal Perp_fut, data_key: imbal_perp_fut}
-        - {id: SYTHCC, title: Spread Usd_perp, data_key: spread_usd_perp}
-        - {id: AFMORA, title: Imbal Usd_perp, data_key: imbal_usd_perp}
+        - {id: NREHZY, title: Name, data_key: name}
+        - {id: PRXIBJ, title: Annual Rate, data_key: annual_rate}
+        - {id: JIZYNO, title: Price Spot, data_key: price_spot}
         auto_header: true
         tooltip: ''
         border: ''
