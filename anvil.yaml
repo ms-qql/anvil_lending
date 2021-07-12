@@ -1,5 +1,5 @@
 scheduled_tasks:
-- task_name: update_funding_table
+- task_name: update_lending_table
   time_spec:
     n: 1
     every: hour
