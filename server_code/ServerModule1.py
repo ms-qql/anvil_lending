@@ -278,16 +278,24 @@ def update_overview_table():
     asset = overview_columns[i]['name']
     if asset != 'time': # Exclude row 'time'
       col_name.append(asset)
-      # extract fundings for last 24h
+      # extract latest lending rate
       lending_latest = db_lending[:1]
       lending_latest_coin = [x[asset] for x in lending_latest]
       annual_rate = lending_latest_coin[0]
-        
+      # extract previous lending rate
+      lending_latest_1 = db_lending[:2]
+      lending_latest_coin_1 = [x[asset] for x in lending_latest_1]
+      annual_rate_1 = lending_latest_coin_1[0]
+      # extract previous lending rate
+      lending_latest_2 = db_lending[:3]
+      lending_latest_coin_2 = [x[asset] for x in lending_latest_2]
+      annual_rate_2 = lending_latest_coin_2[0]
+      
       # extract latest spot price
       spot_latest = db_spot[:1]
       spot_latest_coin = [x[asset] for x in spot_latest]
       price_spot = spot_latest_coin[0]
-      app_tables.overview_table.add_row(name=asset,annual_rate=annual_rate,price_spot=price_spot)
+      app_tables.overview_table.add_row(name=asset,annual_rate=annual_rate,annual_rate_1=annual_rate_1,annual_rate_2=annual_rate_2,price_spot=price_spot)
       print(annual_rate, price_spot)
   print(col_name)  
   return

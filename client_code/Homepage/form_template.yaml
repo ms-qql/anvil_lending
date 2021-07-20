@@ -290,9 +290,13 @@ components:
       properties:
         role: null
         columns:
-        - {id: NREHZY, title: Name, data_key: name}
-        - {id: PRXIBJ, title: Annual Rate, data_key: annual_rate}
-        - {id: JIZYNO, title: Price Spot, data_key: price_spot}
+        - {id: NREHZY, title: Name, data_key: name, width: '', expand: true}
+        - {id: PRXIBJ, title: Annual Rate, data_key: annual_rate, width: '', expand: true}
+        - {id: HAEWRO, title: 'Annual Rate [1]', data_key: annual_rate_1, width: '',
+          expand: true}
+        - {id: DLRUHX, title: 'Annual Rate [2]', data_key: annual_rate_2, width: '',
+          expand: true}
+        - {id: JIZYNO, title: Price Spot, data_key: price_spot, expand: true}
         auto_header: true
         tooltip: ''
         border: ''

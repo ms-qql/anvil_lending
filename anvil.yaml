@@ -364,6 +364,14 @@ db_schema:
   id: 141115
   python_name: overview_table
   columns:
+    C4JnDyGkC_E=:
+      name: annual_rate_1
+      type: number
+      admin_ui: {order: 1.5, width: 147}
+    LnOM6aOBXIE=:
+      name: annual_rate_2
+      type: number
+      admin_ui: {order: 4, width: 200}
     YzDRTch8rSE=:
       name: price_spot
       type: number
@@ -371,7 +379,7 @@ db_schema:
     jlQoTAoO1ig=:
       name: annual_rate
       type: number
-      admin_ui: {order: 1, width: 200}
+      admin_ui: {order: 1, width: 147}
     rPNePxoJTyw=:
       name: name
       type: string
