@@ -138,6 +138,24 @@ def update_lending_chart(selected_values):
   data.append(trace)
   return data
 
+@anvil.server.callable
+def update_all_lending_chart(selected_values):
+  # Get the data from our server function, and store it as 'db_lending'
+  db_lending = read_lending_table()
+
+  overview_columns = app_tables.lending.list_columns()
+  data = []
+  
+  for i in range(len(overview_columns)):
+    asset = overview_columns[i]['name']
+    if asset != 'time': # Exclude row 'time'
+      trace = go.Scatter(
+        x = [x['time'] for x in db_lending],
+        y = [x[asset] for x in db_lending],
+        mode = 'lines',
+        name = asset)
+      data.append(trace)
+  return data
 
 @anvil.server.callable
 @anvil.server.background_task
@@ -235,6 +253,7 @@ def update_price_chart(selected_values):
   data.append(trace)
   return data
   
+
 
 
 # ---------------------------------------------------------------------------------------------

@@ -70,9 +70,13 @@ class Homepage(HomepageTemplate):
     self.price_plot.data = plot_data #get data from server
     self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
     # Update Lending Graph
-    plot_data = anvil.server.call('update_lending_chart',selected_values)
-    self.lending_plot.data = plot_data #get data from server
-    self.lending_plot.layout = {'title': charttitle_lending,'xaxis': {'title': 'date'}} # specify layout
+    #plot_data = anvil.server.call('update_lending_chart',selected_values)
+    #self.lending_plot.data = plot_data #get data from server
+    #self.lending_plot.layout = {'title': charttitle_lending,'xaxis': {'title': 'date'}} # specify layout
+    # Update All Lending Graph
+    plot_data = anvil.server.call('update_all_lending_chart',selected_values)
+    self.all_lending_plot.data = plot_data #get data from server
+    self.all_lending_plot.layout = {'title': charttitle_lending,'xaxis': {'title': 'date'}} # specify layout
 
   def asset2_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""

@@ -371,7 +371,7 @@ db_schema:
     LnOM6aOBXIE=:
       name: annual_rate_2
       type: number
-      admin_ui: {order: 4, width: 200}
+      admin_ui: {order: 1.75, width: 142}
     YzDRTch8rSE=:
       name: price_spot
       type: number
