@@ -207,7 +207,7 @@ db_schema:
       type: number
       admin_ui: {order: 13.5, width: 89}
     ChHK354516Y=:
-      name: BSV
+      name: BRZ
       type: number
       admin_ui: {order: 14.75, width: 82}
     i4oMhZeOuL4=:
@@ -226,10 +226,10 @@ db_schema:
       name: TRYB
       type: number
       admin_ui: {order: 11, width: 87}
-    _cSDwWZ8XgM=:
-      name: WAVES
+    +7n9qlywrTs=:
+      name: TOMO
       type: number
-      admin_ui: {order: 21, width: 88}
+      admin_ui: {order: 35, width: 88}
     ElhEilxeKKI=:
       name: XRP
       type: number
@@ -254,6 +254,10 @@ db_schema:
       name: ETH
       type: number
       admin_ui: {order: 7, width: 89}
+    Hj2bTTQlGsA=:
+      name: CREAM
+      type: number
+      admin_ui: {order: 35, width: 200}
     2Ojfm1hhrR8=:
       name: YFI
       type: number
@@ -279,39 +283,43 @@ db_schema:
       type: string
       admin_ui: {order: -1, width: 200}
     +ibgfhN0_ns=:
-      name: ATOM
+      name: RUNE
       type: number
       admin_ui: {order: 26.5, width: 86}
     lWxeKNbsbcE=:
-      name: EOS
+      name: HT
       type: number
       admin_ui: {order: 21.5, width: 83}
     M6yI3IpvfyE=:
-      name: THETA
+      name: CEL
       type: number
       admin_ui: {order: 17.5, width: 91}
     5sECvREyzCM=:
       name: MATIC
       type: number
       admin_ui: {order: 23, width: 85}
+    HXSg0snBogg=:
+      name: USDT
+      type: number
+      admin_ui: {order: 37, width: 200}
     iNuOMi6MScU=:
       name: DOGE
       type: number
       admin_ui: {order: 19, width: 93}
     R7GM_sYOLDk=:
-      name: AVAX
+      name: SNX
       type: number
       admin_ui: {order: 36, width: 86}
-    zIuTbtHjau4=:
-      name: CREAM
+    eYSHCWe0xz4=:
+      name: LTC
       type: number
-      admin_ui: {order: 25, width: 89}
+      admin_ui: {order: 36, width: 87}
     BbHTtmfyssM=:
-      name: ALGO
+      name: MKR
       type: number
       admin_ui: {order: 21.875, width: 78}
     4Y3VjNW4Y0s=:
-      name: FIL
+      name: LEO
       type: number
       admin_ui: {order: 21.75, width: 88}
     gjL+vZ3u4XI=:
@@ -319,7 +327,7 @@ db_schema:
       type: number
       admin_ui: {order: 15, width: 81}
     5ONNnXOsKzY=:
-      name: XTZ
+      name: DAI
       type: number
       admin_ui: {order: 20, width: 87}
     hqwtS65tZfI=:
@@ -335,7 +343,7 @@ db_schema:
       type: number
       admin_ui: {order: 2, width: 109}
     iRB7goBn+i4=:
-      name: ADA
+      name: NEO
       type: number
       admin_ui: {order: 25.5, width: 77}
     lHDl8SKw8k4=:
