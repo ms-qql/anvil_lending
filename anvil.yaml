@@ -301,7 +301,7 @@ db_schema:
     HXSg0snBogg=:
       name: USDT
       type: number
-      admin_ui: {order: 37, width: 200}
+      admin_ui: {order: 37, width: 91}
     iNuOMi6MScU=:
       name: DOGE
       type: number
