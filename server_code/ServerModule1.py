@@ -292,8 +292,8 @@ def update_overview_table():
     row.delete()
   overview_columns = app_tables.lending.list_columns()
  
-  test_row = app_tables.lending.get(name="2021-07-22T08:00:00+00:00")
-  print('Lending rate AAVE: ', test_row['AAVE'])
+  test_row = app_tables.lending.get(time="2021-07-22T08:00:00+00:00")
+  print('Lending rate AAVE: ', test_row['BNT'])
 
   col_name = []
   for i in range(len(overview_columns)):
