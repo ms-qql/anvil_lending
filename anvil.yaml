@@ -26,358 +26,272 @@ runtime_options: {version: 2, client_version: '3', server_version: python3-full}
 metadata: {}
 startup_form: Homepage
 db_schema:
-- name: lending
-  id: 141033
-  python_name: lending
-  columns:
-    4RKGHuJihfw=:
-      name: DOGE
-      type: number
-      admin_ui: {order: 27, width: 92}
-    QSspStwhzek=:
-      name: MKR
-      type: number
-      admin_ui: {order: 23, width: 81}
-    C5sFqfDuTVw=:
-      name: BNT
-      type: number
-      admin_ui: {order: 2, width: 87}
-    XJbTlQjsnqo=:
-      name: BAND
-      type: number
-      admin_ui: {order: 5, width: 89}
-    wy6j03dkWDM=:
-      name: RUNE
-      type: number
-      admin_ui: {order: 28, width: 90}
-    ij17qthIh3g=:
-      name: time
+  assets:
+    title: assets
+    client: search
+    server: full
+    columns:
+    - name: name
+      admin_ui: {width: 200}
       type: string
-      admin_ui: {order: 0, width: 200}
-    7Lr460mLA+k=:
-      name: OKB
-      type: number
-      admin_ui: {order: 12, width: 104}
-    fLtQTRpr7OU=:
-      name: PAXG
-      type: number
-      admin_ui: {order: 26, width: 91}
-    EdRpiwwXdBE=:
-      name: TRYB
-      type: number
-      admin_ui: {order: 16, width: 82}
-    yQbSWOdO1ys=:
-      name: SXP
-      type: number
-      admin_ui: {order: 18, width: 84}
-    fuEubRyYI4o=:
-      name: OMG
-      type: number
-      admin_ui: {order: 14, width: 103}
-    gOmY6Q48T7g=:
-      name: CEL
-      type: number
-      admin_ui: {order: 13, width: 101}
-    QO7IrcLXP4Q=:
-      name: TRX
-      type: number
-      admin_ui: {order: 10, width: 85}
-    EYVlayv6fCA=:
-      name: BNB
-      type: number
-      admin_ui: {order: 15, width: 87}
-    YJM0oQe5MTI=:
-      name: XRP
-      type: number
-      admin_ui: {order: 22, width: 86}
-    Q5dnC6m5tgM=:
-      name: 1INCH
-      type: number
-      admin_ui: {order: 24, width: 87}
-    PEDSP8k3DN4=:
-      name: BRZ
-      type: number
-      admin_ui: {order: 9, width: 102}
-    FzZkZHaRHog=:
-      name: BTC
-      type: number
-      admin_ui: {order: 3, width: 80}
-    09Kul+J2pQA=:
-      name: AAVE
-      type: number
-      admin_ui: {order: 1, width: 80}
-    fRXM5TtBue0=:
-      name: HT
-      type: number
-      admin_ui: {order: 20, width: 101}
-    5k4I3cK_81Y=:
-      name: KNC
-      type: number
-      admin_ui: {order: 37, width: 87}
-    sLgKnroHJEk=:
-      name: LINK
-      type: number
-      admin_ui: {order: 6, width: 103}
-    su7RL2JM2jw=:
-      name: USD
-      type: number
-      admin_ui: {order: 38, width: 90}
-    0RyHcuoQK5c=:
-      name: USDT
-      type: number
-      admin_ui: {order: 33, width: 104}
-    3QFjzSyBXKY=:
-      name: NEO
-      type: number
-      admin_ui: {order: 25, width: 88}
-    V19rpsxi9cs=:
-      name: MATIC
-      type: number
-      admin_ui: {order: 7, width: 87}
-    Rk5nCmNhK+g=:
-      name: XAUT
-      type: number
-      admin_ui: {order: 37, width: 86}
-    rz2zdlUUeaU=:
-      name: UNI
-      type: number
-      admin_ui: {order: 39, width: 94}
-    C3p5KsbkP8A=:
-      name: LTC
-      type: number
-      admin_ui: {order: 32, width: 100}
-    7eAoY9oGTLY=:
-      name: SNX
-      type: number
-      admin_ui: {order: 30, width: 79}
-    XuPoRDM59ok=:
-      name: DAI
-      type: number
-      admin_ui: {order: 19, width: 87}
-    WsXeIiNCtdw=:
-      name: LEO
-      type: number
-      admin_ui: {order: 21, width: 94}
-    RarU_P3PjnI=:
-      name: ETH
-      type: number
-      admin_ui: {order: 4, width: 86}
-    aLlMB3YZT3U=:
-      name: TOMO
-      type: number
-      admin_ui: {order: 31, width: 86}
-    k1hMUhhGD1w=:
-      name: SUSHI
-      type: number
-      admin_ui: {order: 34, width: 102}
-    AAYlpHPqIrw=:
-      name: BCH
-      type: number
-      admin_ui: {order: 11, width: 85}
-    K5LoQvBF4_I=:
-      name: YFI
-      type: number
-      admin_ui: {order: 8, width: 81}
-  access: {python_name: lending, app_id: ZFJLQ42LSPRGDMMA, server: full, client: full,
-    table_mapping_name: null, table_mapping_id: null, table_id: 141033}
-- name: assets
-  id: 141031
-  python_name: assets
-  columns:
-    ga6lWqQSPLw=:
-      name: name
+  lending:
+    title: lending
+    client: full
+    server: full
+    columns:
+    - name: time
+      admin_ui: {width: 200}
       type: string
-      admin_ui: {order: 0, width: 200}
-  access: {python_name: assets, app_id: ZFJLQ42LSPRGDMMA, server: full, client: search,
-    table_mapping_name: null, table_mapping_id: null, table_id: 141031}
-- name: price_spot
-  id: 141037
-  python_name: price_spot
-  columns:
-    XaeEbiRFxho=:
-      name: SXP
+    - name: AAVE
+      admin_ui: {width: 80}
       type: number
-      admin_ui: {order: 12, width: 91}
-    rocr_Ps+njs=:
-      name: SOL
+    - name: BNT
+      admin_ui: {width: 87}
       type: number
-      admin_ui: {order: 5, width: 79}
-    Onv41hQA9pM=:
-      name: BAND
+    - name: BTC
+      admin_ui: {width: 80}
       type: number
-      admin_ui: {order: 13.5, width: 89}
-    ChHK354516Y=:
-      name: BRZ
+    - name: ETH
+      admin_ui: {width: 86}
       type: number
-      admin_ui: {order: 14.75, width: 82}
-    i4oMhZeOuL4=:
-      name: SUSHI
+    - name: BAND
+      admin_ui: {width: 89}
       type: number
-      admin_ui: {order: 22, width: 83}
-    PfTHmihHgfI=:
-      name: 1INCH
+    - name: LINK
+      admin_ui: {width: 103}
       type: number
-      admin_ui: {order: 17, width: 85}
-    iBG1F+odTEY=:
-      name: BCH
+    - name: MATIC
+      admin_ui: {width: 87}
       type: number
-      admin_ui: {order: 3, width: 92}
-    FYYRrCxEcIQ=:
-      name: TRYB
+    - name: YFI
+      admin_ui: {width: 81}
       type: number
-      admin_ui: {order: 11, width: 87}
-    +7n9qlywrTs=:
-      name: TOMO
+    - name: BRZ
+      admin_ui: {width: 102}
       type: number
-      admin_ui: {order: 35, width: 88}
-    ElhEilxeKKI=:
-      name: XRP
+    - name: TRX
+      admin_ui: {width: 85}
       type: number
-      admin_ui: {order: 14, width: 95}
-    SH8NHefXSbs=:
-      name: BTC
+    - name: BCH
+      admin_ui: {width: 85}
       type: number
-      admin_ui: {order: 6, width: 82}
-    P16PFj5WduE=:
-      name: USD
+    - name: OKB
+      admin_ui: {width: 104}
       type: number
-      admin_ui: {order: 38, width: 78}
-    iscNVRVNrxs=:
-      name: KNC
+    - name: CEL
+      admin_ui: {width: 101}
       type: number
-      admin_ui: {order: 37, width: 86}
-    jJ9AOBgOhcU=:
-      name: BNB
+    - name: OMG
+      admin_ui: {width: 103}
       type: number
-      admin_ui: {order: 10, width: 85}
-    _NGgu490Tyc=:
-      name: ETH
+    - name: BNB
+      admin_ui: {width: 87}
       type: number
-      admin_ui: {order: 7, width: 89}
-    Hj2bTTQlGsA=:
-      name: CREAM
+    - name: TRYB
+      admin_ui: {width: 82}
       type: number
-      admin_ui: {order: 35, width: 200}
-    2Ojfm1hhrR8=:
-      name: YFI
+    - name: SXP
+      admin_ui: {width: 84}
       type: number
-      admin_ui: {order: 0, width: 89}
-    1DAwh2Y7PCU=:
-      name: LINK
+    - name: DAI
+      admin_ui: {width: 87}
       type: number
-      admin_ui: {order: 16, width: 91}
-    icWiidXvS0E=:
-      name: PAXG
+    - name: HT
+      admin_ui: {width: 101}
       type: number
-      admin_ui: {order: 18, width: 77}
-    GWmWbUBcuHQ=:
-      name: XAUT
+    - name: LEO
+      admin_ui: {width: 94}
       type: number
-      admin_ui: {order: 26, width: 78}
-    DWgBx4rwtnQ=:
-      name: UNI
+    - name: XRP
+      admin_ui: {width: 86}
       type: number
-      admin_ui: {order: 27, width: 70}
-    SXUg_uhJ61k=:
-      name: time
+    - name: MKR
+      admin_ui: {width: 81}
+      type: number
+    - name: 1INCH
+      admin_ui: {width: 87}
+      type: number
+    - name: NEO
+      admin_ui: {width: 88}
+      type: number
+    - name: PAXG
+      admin_ui: {width: 91}
+      type: number
+    - name: DOGE
+      admin_ui: {width: 92}
+      type: number
+    - name: RUNE
+      admin_ui: {width: 90}
+      type: number
+    - name: SNX
+      admin_ui: {width: 79}
+      type: number
+    - name: TOMO
+      admin_ui: {width: 86}
+      type: number
+    - name: LTC
+      admin_ui: {width: 100}
+      type: number
+    - name: USDT
+      admin_ui: {width: 104}
+      type: number
+    - name: SUSHI
+      admin_ui: {width: 102}
+      type: number
+    - name: XAUT
+      admin_ui: {width: 86}
+      type: number
+    - name: KNC
+      admin_ui: {width: 87}
+      type: number
+    - name: USD
+      admin_ui: {width: 90}
+      type: number
+    - name: UNI
+      admin_ui: {width: 94}
+      type: number
+  price_spot:
+    title: price_spot
+    client: none
+    server: full
+    columns:
+    - name: time
+      admin_ui: {width: 200}
       type: string
-      admin_ui: {order: -1, width: 200}
-    +ibgfhN0_ns=:
-      name: RUNE
+    - name: YFI
+      admin_ui: {width: 89}
       type: number
-      admin_ui: {order: 26.5, width: 86}
-    lWxeKNbsbcE=:
-      name: HT
+    - name: BNT
+      admin_ui: {width: 79}
       type: number
-      admin_ui: {order: 21.5, width: 83}
-    M6yI3IpvfyE=:
-      name: CEL
+    - name: TRX
+      admin_ui: {width: 109}
       type: number
-      admin_ui: {order: 17.5, width: 91}
-    5sECvREyzCM=:
-      name: MATIC
+    - name: BCH
+      admin_ui: {width: 92}
       type: number
-      admin_ui: {order: 23, width: 85}
-    HXSg0snBogg=:
-      name: USDT
+    - name: OKB
+      admin_ui: {width: 82}
       type: number
-      admin_ui: {order: 37, width: 91}
-    iNuOMi6MScU=:
-      name: DOGE
+    - name: SOL
+      admin_ui: {width: 79}
       type: number
-      admin_ui: {order: 19, width: 93}
-    R7GM_sYOLDk=:
-      name: SNX
+    - name: BTC
+      admin_ui: {width: 82}
       type: number
-      admin_ui: {order: 36, width: 86}
-    eYSHCWe0xz4=:
-      name: LTC
+    - name: ETH
+      admin_ui: {width: 89}
       type: number
-      admin_ui: {order: 36, width: 87}
-    BbHTtmfyssM=:
-      name: MKR
+    - name: OMG
+      admin_ui: {width: 93}
       type: number
-      admin_ui: {order: 21.875, width: 78}
-    4Y3VjNW4Y0s=:
-      name: LEO
+    - name: BNB
+      admin_ui: {width: 85}
       type: number
-      admin_ui: {order: 21.75, width: 88}
-    gjL+vZ3u4XI=:
-      name: AAVE
+    - name: TRYB
+      admin_ui: {width: 87}
       type: number
-      admin_ui: {order: 15, width: 81}
-    5ONNnXOsKzY=:
-      name: DAI
+    - name: SXP
+      admin_ui: {width: 91}
       type: number
-      admin_ui: {order: 20, width: 87}
-    hqwtS65tZfI=:
-      name: OMG
+    - name: BAND
+      admin_ui: {width: 89}
       type: number
-      admin_ui: {order: 9, width: 93}
-    ecQNpsKvmnE=:
-      name: BNT
+    - name: XRP
+      admin_ui: {width: 95}
       type: number
-      admin_ui: {order: 0.5, width: 79}
-    ymgjOUTAd3g=:
-      name: TRX
+    - name: BRZ
+      admin_ui: {width: 82}
       type: number
-      admin_ui: {order: 2, width: 109}
-    iRB7goBn+i4=:
-      name: NEO
+    - name: AAVE
+      admin_ui: {width: 81}
       type: number
-      admin_ui: {order: 25.5, width: 77}
-    lHDl8SKw8k4=:
-      name: OKB
+    - name: LINK
+      admin_ui: {width: 91}
       type: number
-      admin_ui: {order: 4, width: 82}
-  access: {python_name: price_spot, app_id: ZFJLQ42LSPRGDMMA, server: full, client: none,
-    table_mapping_name: null, table_mapping_id: null, table_id: 141037}
-- name: overview_table
-  id: 141115
-  python_name: overview_table
-  columns:
-    C4JnDyGkC_E=:
-      name: annual_rate_1
+    - name: 1INCH
+      admin_ui: {width: 85}
       type: number
-      admin_ui: {order: 1.5, width: 147}
-    LnOM6aOBXIE=:
-      name: annual_rate_2
+    - name: CEL
+      admin_ui: {width: 91}
       type: number
-      admin_ui: {order: 1.75, width: 142}
-    YzDRTch8rSE=:
-      name: price_spot
+    - name: PAXG
+      admin_ui: {width: 77}
       type: number
-      admin_ui: {order: 2, width: 200}
-    jlQoTAoO1ig=:
-      name: annual_rate
+    - name: DOGE
+      admin_ui: {width: 93}
       type: number
-      admin_ui: {order: 1, width: 147}
-    rPNePxoJTyw=:
-      name: name
+    - name: DAI
+      admin_ui: {width: 87}
+      type: number
+    - name: HT
+      admin_ui: {width: 83}
+      type: number
+    - name: LEO
+      admin_ui: {width: 88}
+      type: number
+    - name: MKR
+      admin_ui: {width: 78}
+      type: number
+    - name: SUSHI
+      admin_ui: {width: 83}
+      type: number
+    - name: MATIC
+      admin_ui: {width: 85}
+      type: number
+    - name: NEO
+      admin_ui: {width: 77}
+      type: number
+    - name: XAUT
+      admin_ui: {width: 78}
+      type: number
+    - name: RUNE
+      admin_ui: {width: 86}
+      type: number
+    - name: UNI
+      admin_ui: {width: 70}
+      type: number
+    - name: TOMO
+      admin_ui: {width: 88}
+      type: number
+    - name: CREAM
+      admin_ui: {width: 200}
+      type: number
+    - name: SNX
+      admin_ui: {width: 86}
+      type: number
+    - name: LTC
+      admin_ui: {width: 87}
+      type: number
+    - name: KNC
+      admin_ui: {width: 86}
+      type: number
+    - name: USDT
+      admin_ui: {width: 91}
+      type: number
+    - name: USD
+      admin_ui: {width: 78}
+      type: number
+  overview_table:
+    title: overview_table
+    client: none
+    server: full
+    columns:
+    - name: name
+      admin_ui: {width: 200}
       type: string
-      admin_ui: {order: 0, width: 200}
-  access: {python_name: overview_table, app_id: ZFJLQ42LSPRGDMMA, server: full, client: none,
-    table_mapping_name: null, table_mapping_id: null, table_id: 141115}
+    - name: annual_rate
+      admin_ui: {width: 147}
+      type: number
+    - name: annual_rate_1
+      admin_ui: {width: 147}
+      type: number
+    - name: annual_rate_2
+      admin_ui: {width: 142}
+      type: number
+    - name: price_spot
+      admin_ui: {width: 200}
+      type: number
 secrets:
   ftx_api_key:
     value: {? '' : cINLxo9FlaDiiNBjEzHZzU+GuZIcgXU8KRfumDYlN4FlQMKbhDsm1JLriOzxQUnQJi4qzxvvZsP0il7y8xnLOPmfHHhlDZtea1uN1cbenkOLu74+mDgCX3GSkEATH7Ez8tttxbxx5J5yxOJT8fb5j+9oLsLasvZ7US56nN0W59vDtAf8PYqw}
