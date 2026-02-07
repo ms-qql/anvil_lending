@@ -1,302 +1,302 @@
-scheduled_tasks:
-- task_name: update_lending_table
-  time_spec:
-    n: 1
-    every: hour
-    at: {minute: 3}
-  job_id: KNJSCIUR
-- task_name: update_price_perp_table
-  time_spec:
-    n: 1
-    every: hour
-    at: {minute: 4}
-  job_id: VLQSYSYF
-dependencies: []
-services:
-- source: /runtime/services/tables.yml
-  client_config: {}
-  server_config: {auto_create_missing_columns: true}
-- source: /runtime/services/anvil/secrets.yml
-  client_config: {}
-  server_config: {}
-package_name: Trading_Dashboard
 allow_embedding: false
-name: Lending
-runtime_options: {version: 2, client_version: '3', server_version: python3-full}
-metadata: {}
-startup_form: Homepage
 db_schema:
   assets:
-    title: assets
     client: search
-    server: full
     columns:
-    - name: name
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: name
       type: string
+    server: full
+    title: assets
   lending:
-    title: lending
     client: full
-    server: full
     columns:
-    - name: time
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: time
       type: string
-    - name: AAVE
-      admin_ui: {width: 80}
+    - admin_ui: {width: 80}
+      name: AAVE
       type: number
-    - name: BNT
-      admin_ui: {width: 87}
+    - admin_ui: {width: 87}
+      name: BNT
       type: number
-    - name: BTC
-      admin_ui: {width: 80}
+    - admin_ui: {width: 80}
+      name: BTC
       type: number
-    - name: ETH
-      admin_ui: {width: 86}
+    - admin_ui: {width: 86}
+      name: ETH
       type: number
-    - name: BAND
-      admin_ui: {width: 89}
+    - admin_ui: {width: 89}
+      name: BAND
       type: number
-    - name: LINK
-      admin_ui: {width: 103}
+    - admin_ui: {width: 103}
+      name: LINK
       type: number
-    - name: MATIC
-      admin_ui: {width: 87}
+    - admin_ui: {width: 87}
+      name: MATIC
       type: number
-    - name: YFI
-      admin_ui: {width: 81}
+    - admin_ui: {width: 81}
+      name: YFI
       type: number
-    - name: BRZ
-      admin_ui: {width: 102}
+    - admin_ui: {width: 102}
+      name: BRZ
       type: number
-    - name: TRX
-      admin_ui: {width: 85}
+    - admin_ui: {width: 85}
+      name: TRX
       type: number
-    - name: BCH
-      admin_ui: {width: 85}
+    - admin_ui: {width: 85}
+      name: BCH
       type: number
-    - name: OKB
-      admin_ui: {width: 104}
+    - admin_ui: {width: 104}
+      name: OKB
       type: number
-    - name: CEL
-      admin_ui: {width: 101}
+    - admin_ui: {width: 101}
+      name: CEL
       type: number
-    - name: OMG
-      admin_ui: {width: 103}
+    - admin_ui: {width: 103}
+      name: OMG
       type: number
-    - name: BNB
-      admin_ui: {width: 87}
+    - admin_ui: {width: 87}
+      name: BNB
       type: number
-    - name: TRYB
-      admin_ui: {width: 82}
+    - admin_ui: {width: 82}
+      name: TRYB
       type: number
-    - name: SXP
-      admin_ui: {width: 84}
+    - admin_ui: {width: 84}
+      name: SXP
       type: number
-    - name: DAI
-      admin_ui: {width: 87}
+    - admin_ui: {width: 87}
+      name: DAI
       type: number
-    - name: HT
-      admin_ui: {width: 101}
+    - admin_ui: {width: 101}
+      name: HT
       type: number
-    - name: LEO
-      admin_ui: {width: 94}
+    - admin_ui: {width: 94}
+      name: LEO
       type: number
-    - name: XRP
-      admin_ui: {width: 86}
+    - admin_ui: {width: 86}
+      name: XRP
       type: number
-    - name: MKR
-      admin_ui: {width: 81}
+    - admin_ui: {width: 81}
+      name: MKR
       type: number
-    - name: 1INCH
-      admin_ui: {width: 87}
+    - admin_ui: {width: 87}
+      name: 1INCH
       type: number
-    - name: NEO
-      admin_ui: {width: 88}
+    - admin_ui: {width: 88}
+      name: NEO
       type: number
-    - name: PAXG
-      admin_ui: {width: 91}
+    - admin_ui: {width: 91}
+      name: PAXG
       type: number
-    - name: DOGE
-      admin_ui: {width: 92}
+    - admin_ui: {width: 92}
+      name: DOGE
       type: number
-    - name: RUNE
-      admin_ui: {width: 90}
+    - admin_ui: {width: 90}
+      name: RUNE
       type: number
-    - name: SNX
-      admin_ui: {width: 79}
+    - admin_ui: {width: 79}
+      name: SNX
       type: number
-    - name: TOMO
-      admin_ui: {width: 86}
+    - admin_ui: {width: 86}
+      name: TOMO
       type: number
-    - name: LTC
-      admin_ui: {width: 100}
+    - admin_ui: {width: 100}
+      name: LTC
       type: number
-    - name: USDT
-      admin_ui: {width: 104}
+    - admin_ui: {width: 104}
+      name: USDT
       type: number
-    - name: SUSHI
-      admin_ui: {width: 102}
+    - admin_ui: {width: 102}
+      name: SUSHI
       type: number
-    - name: XAUT
-      admin_ui: {width: 86}
+    - admin_ui: {width: 86}
+      name: XAUT
       type: number
-    - name: KNC
-      admin_ui: {width: 87}
+    - admin_ui: {width: 87}
+      name: KNC
       type: number
-    - name: USD
-      admin_ui: {width: 90}
+    - admin_ui: {width: 90}
+      name: USD
       type: number
-    - name: UNI
-      admin_ui: {width: 94}
+    - admin_ui: {width: 94}
+      name: UNI
       type: number
-  price_spot:
-    title: price_spot
-    client: none
     server: full
-    columns:
-    - name: time
-      admin_ui: {width: 200}
-      type: string
-    - name: YFI
-      admin_ui: {width: 89}
-      type: number
-    - name: BNT
-      admin_ui: {width: 79}
-      type: number
-    - name: TRX
-      admin_ui: {width: 109}
-      type: number
-    - name: BCH
-      admin_ui: {width: 92}
-      type: number
-    - name: OKB
-      admin_ui: {width: 82}
-      type: number
-    - name: SOL
-      admin_ui: {width: 79}
-      type: number
-    - name: BTC
-      admin_ui: {width: 82}
-      type: number
-    - name: ETH
-      admin_ui: {width: 89}
-      type: number
-    - name: OMG
-      admin_ui: {width: 93}
-      type: number
-    - name: BNB
-      admin_ui: {width: 85}
-      type: number
-    - name: TRYB
-      admin_ui: {width: 87}
-      type: number
-    - name: SXP
-      admin_ui: {width: 91}
-      type: number
-    - name: BAND
-      admin_ui: {width: 89}
-      type: number
-    - name: XRP
-      admin_ui: {width: 95}
-      type: number
-    - name: BRZ
-      admin_ui: {width: 82}
-      type: number
-    - name: AAVE
-      admin_ui: {width: 81}
-      type: number
-    - name: LINK
-      admin_ui: {width: 91}
-      type: number
-    - name: 1INCH
-      admin_ui: {width: 85}
-      type: number
-    - name: CEL
-      admin_ui: {width: 91}
-      type: number
-    - name: PAXG
-      admin_ui: {width: 77}
-      type: number
-    - name: DOGE
-      admin_ui: {width: 93}
-      type: number
-    - name: DAI
-      admin_ui: {width: 87}
-      type: number
-    - name: HT
-      admin_ui: {width: 83}
-      type: number
-    - name: LEO
-      admin_ui: {width: 88}
-      type: number
-    - name: MKR
-      admin_ui: {width: 78}
-      type: number
-    - name: SUSHI
-      admin_ui: {width: 83}
-      type: number
-    - name: MATIC
-      admin_ui: {width: 85}
-      type: number
-    - name: NEO
-      admin_ui: {width: 77}
-      type: number
-    - name: XAUT
-      admin_ui: {width: 78}
-      type: number
-    - name: RUNE
-      admin_ui: {width: 86}
-      type: number
-    - name: UNI
-      admin_ui: {width: 70}
-      type: number
-    - name: TOMO
-      admin_ui: {width: 88}
-      type: number
-    - name: CREAM
-      admin_ui: {width: 200}
-      type: number
-    - name: SNX
-      admin_ui: {width: 86}
-      type: number
-    - name: LTC
-      admin_ui: {width: 87}
-      type: number
-    - name: KNC
-      admin_ui: {width: 86}
-      type: number
-    - name: USDT
-      admin_ui: {width: 91}
-      type: number
-    - name: USD
-      admin_ui: {width: 78}
-      type: number
+    title: lending
   overview_table:
-    title: overview_table
     client: none
-    server: full
     columns:
-    - name: name
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: name
       type: string
-    - name: annual_rate
-      admin_ui: {width: 147}
+    - admin_ui: {width: 147}
+      name: annual_rate
       type: number
-    - name: annual_rate_1
-      admin_ui: {width: 147}
+    - admin_ui: {width: 147}
+      name: annual_rate_1
       type: number
-    - name: annual_rate_2
-      admin_ui: {width: 142}
+    - admin_ui: {width: 142}
+      name: annual_rate_2
       type: number
-    - name: price_spot
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: price_spot
       type: number
+    server: full
+    title: overview_table
+  price_spot:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: time
+      type: string
+    - admin_ui: {width: 89}
+      name: YFI
+      type: number
+    - admin_ui: {width: 79}
+      name: BNT
+      type: number
+    - admin_ui: {width: 109}
+      name: TRX
+      type: number
+    - admin_ui: {width: 92}
+      name: BCH
+      type: number
+    - admin_ui: {width: 82}
+      name: OKB
+      type: number
+    - admin_ui: {width: 79}
+      name: SOL
+      type: number
+    - admin_ui: {width: 82}
+      name: BTC
+      type: number
+    - admin_ui: {width: 89}
+      name: ETH
+      type: number
+    - admin_ui: {width: 93}
+      name: OMG
+      type: number
+    - admin_ui: {width: 85}
+      name: BNB
+      type: number
+    - admin_ui: {width: 87}
+      name: TRYB
+      type: number
+    - admin_ui: {width: 91}
+      name: SXP
+      type: number
+    - admin_ui: {width: 89}
+      name: BAND
+      type: number
+    - admin_ui: {width: 95}
+      name: XRP
+      type: number
+    - admin_ui: {width: 82}
+      name: BRZ
+      type: number
+    - admin_ui: {width: 81}
+      name: AAVE
+      type: number
+    - admin_ui: {width: 91}
+      name: LINK
+      type: number
+    - admin_ui: {width: 85}
+      name: 1INCH
+      type: number
+    - admin_ui: {width: 91}
+      name: CEL
+      type: number
+    - admin_ui: {width: 77}
+      name: PAXG
+      type: number
+    - admin_ui: {width: 93}
+      name: DOGE
+      type: number
+    - admin_ui: {width: 87}
+      name: DAI
+      type: number
+    - admin_ui: {width: 83}
+      name: HT
+      type: number
+    - admin_ui: {width: 88}
+      name: LEO
+      type: number
+    - admin_ui: {width: 78}
+      name: MKR
+      type: number
+    - admin_ui: {width: 83}
+      name: SUSHI
+      type: number
+    - admin_ui: {width: 85}
+      name: MATIC
+      type: number
+    - admin_ui: {width: 77}
+      name: NEO
+      type: number
+    - admin_ui: {width: 78}
+      name: XAUT
+      type: number
+    - admin_ui: {width: 86}
+      name: RUNE
+      type: number
+    - admin_ui: {width: 70}
+      name: UNI
+      type: number
+    - admin_ui: {width: 88}
+      name: TOMO
+      type: number
+    - admin_ui: {width: 200}
+      name: CREAM
+      type: number
+    - admin_ui: {width: 86}
+      name: SNX
+      type: number
+    - admin_ui: {width: 87}
+      name: LTC
+      type: number
+    - admin_ui: {width: 86}
+      name: KNC
+      type: number
+    - admin_ui: {width: 91}
+      name: USDT
+      type: number
+    - admin_ui: {width: 78}
+      name: USD
+      type: number
+    server: full
+    title: price_spot
+dependencies: []
+metadata: {}
+name: Lending
+package_name: Trading_Dashboard
+renamed: true
+runtime_options: {client_version: '3', server_spec: null, server_version: python3-full, version: 2}
+scheduled_tasks:
+- job_id: KNJSCIUR
+  task_name: update_lending_table
+  time_spec:
+    at: {minute: 3}
+    every: hour
+    n: 1
+- job_id: VLQSYSYF
+  task_name: update_price_perp_table
+  time_spec:
+    at: {minute: 4}
+    every: hour
+    n: 1
 secrets:
   ftx_api_key:
+    type: secret
     value: {? '' : cINLxo9FlaDiiNBjEzHZzU+GuZIcgXU8KRfumDYlN4FlQMKbhDsm1JLriOzxQUnQJi4qzxvvZsP0il7y8xnLOPmfHHhlDZtea1uN1cbenkOLu74+mDgCX3GSkEATH7Ez8tttxbxx5J5yxOJT8fb5j+9oLsLasvZ7US56nN0W59vDtAf8PYqw}
-    type: secret
   ftx_api_secret:
-    value: {? '' : qkLiIx+IcnPz1aBC1YrmG/e7rygIHFB2a3HWWW4LaSmVt6e1MXgXExOw0XsMIygeb/mVMyNJxPTO2w6aiJ5qgMbXvWq1EWBYp0t0OocMyqsTfn/dKqiL6FOFYWWlmF4kEacxS/lQT8dQBVBK4n7AWsC5JMlvpwo4ZBBzLmLWtoPF3/kkx12S}
     type: secret
-renamed: true
+    value: {? '' : qkLiIx+IcnPz1aBC1YrmG/e7rygIHFB2a3HWWW4LaSmVt6e1MXgXExOw0XsMIygeb/mVMyNJxPTO2w6aiJ5qgMbXvWq1EWBYp0t0OocMyqsTfn/dKqiL6FOFYWWlmF4kEacxS/lQT8dQBVBK4n7AWsC5JMlvpwo4ZBBzLmLWtoPF3/kkx12S}
+services:
+- client_config: {}
+  server_config: {auto_create_missing_columns: true}
+  source: /runtime/services/tables.yml
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/anvil/secrets.yml
+startup_form: Homepage
